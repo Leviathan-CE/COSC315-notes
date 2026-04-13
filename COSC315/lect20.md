@@ -1,0 +1,122 @@
+# practice problems for final 
+- memeory maping technieques 
+- segmantetation paging block level
+- time splicing 
+- disk based stuff as well 
+- set up like other midterms already taken. 
+- no lab 9 
+- adiiotnal office next thursday in person, also zoom. 
+- need a calculator 
+- big iclicker review on thursday 
+
+# FS structs: empty disk 
+
+- journaling and file based systems. 
+
+- one idnoe block and the inode
+- each inode is typically 256 bytes (depends on the FS (file system))
+- 4kb blocks
+- 16 inodes per inode block
+- FAT - linked list in fat block
+
+- inode limitations 
+  - assume eingle level (just pointers to data blocks)
+  - what is max file size
+    - asusme 256-byte inodes (all can be used)
+- direct vs indirect
+  - becomes a tree instead of a single level 
+  - additonal look ups as down sides.
+  - you can mix both for small components and and tree indrect
+- directories
+  - file systems vary 
+  - common design:
+    - store directory entries in data blocks 
+      - large directories just use mulitple data blocks
+      - use bit in inode to distinguish directories from files
+    - varous formats could be use
+      - list
+      - b-trees
+      - b+ tree (harder to manage better performance on paths) 
+  - challenge with directories 
+    - reading blocks for ever level can be slow.
+- allocating free inodes
+  - how to find free data blocks or free inodes
+    - free list
+      - linked list like 
+    - bitmap
+      - take avaraible and take its bit posistion to map down to specific page in 32-bit var can track 32 pages 
+- if half way though the lookup need a way to flush 
+  - how to improve consitencey in system
+    - swpas 
+    - transaction (a seprate thing that you prep then done in one operation)
+    - make sure to flush to reduce likely hood of failure 
+- super block
+  - need to know bassic FS
+  - configureation metadata, like:
+    - block size 
+    - num of inodes 
+- on disk structure 
+
+- file systems 
+  - early UNIX sys acheived on 2% of disk danwidth
+  - the original UNIX FS failed because it treated disk like ram
+  - problems 
+    - poor layout
+    - small blocks (512bytes)
+    - fragmetnation over time
+- key insight 
+  - ram and disks are not the same!
+  - layout matters 
+- goals of FFS (fast file system)
+  - imrpove locality 
+  - reduce seeks and rotations
+    - balance
+    - performance
+    - space efficiency
+    - scalability
+
+- order matters
+  - sequentail increaseing is faster then sequential decreasing because disk only turns one way.
+
+- ffs addresses three issues
+  - poor locality
+  - fragmetnation
+  - small block inefficiency
+- measure ofs (old file system)
+  - UNIX
+    - upser block | inodes | data blocks
+    - fragmetnation and arm read (caused pooor perofrmance)
+- measuremtn 1; aging 
+  - what is performance before/after aging
+    - new FS: 17.5% of disk bandwith
+    - few weeks old 3% of disk bandwidth
+  - problem: fs is boming fragmented over time
+    - free list make congitoius chunks hard to find
+    - hack solutions:
+      - occasional defreag of disk
+      - keep freelist sorted
+- measuremnt 2: block size
+  - how does block size affect performance -> doubling it?
+  - reult: perofrmance more than double
+  - why double the perofmance?
+    - logically adjcent blocks not phsycially adjacent
+    - only half as many seeks + roations now required
+  - why more than double the perfomance?
+    - smaller blocks reuiqe more indirect blocks 
+- repalcment technique 1: bitmaps
+  - use a bitmap instead of free list
+  - faster to find contigoius free blocks
+- replacment technuqe 2: groups
+  - have inodes close to there data
+  - [S|B|I|D][S|B|I|D][S|B|I|D] fast each block has its own super bit map nad inode
+  - instead of just [S|B|I|D] one. 
+- replamcent technique 3: super rotations
+  - replicating mulitple super block across the system, acess in same to take advantage cynlider multi headed disks
+- technique: larger blocks sizes
+  - double block size for old fs over double performance
+  - why not make block huge
+  - large block -> fragmentation (hybrid)
+  - ffs introduce hybrid block:
+    - can place unrelated data inthe same block 
+
+
